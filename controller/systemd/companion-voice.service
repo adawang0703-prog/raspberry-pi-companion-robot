@@ -1,0 +1,19 @@
+[Unit]
+Description=Companion robot automatic voice conversation
+Wants=companion-llm.service
+After=companion-llm.service sound.target
+
+[Service]
+User=robotuser
+WorkingDirectory=/home/robotuser/raspberry-pi-companion-robot
+Environment=PATH=/home/robotuser/piper/runtime:/usr/local/bin:/usr/bin:/bin
+Environment=PIPER_VOICE=/home/robotuser/piper/voices/zh_CN-huayan-medium.onnx
+EnvironmentFile=-/etc/default/companion-voice
+ExecStart=/usr/bin/python3 -u -m controller.main --mode auto
+PrivateTmp=true
+KillSignal=SIGINT
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

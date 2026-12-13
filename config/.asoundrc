@@ -1,0 +1,17 @@
+# ALSA configuration template for the Companion Robot
+# Person 3 — Speech Processing Engineer
+#
+# Copy to ~/.asoundrc on the Raspberry Pi and adjust card indices.
+# Find indices with:  aplay -l   and   arecord -l
+# The setup script (scripts/01_setup_audio.sh) generates this automatically.
+
+pcm.!default {
+    type asym
+    playback.pcm "plughw:0,0"     # USB speaker  (card 0)
+    capture.pcm  "plughw:1,0"     # USB microphone (card 1)
+}
+
+ctl.!default {
+    type hw
+    card 0
+}

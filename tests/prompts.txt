@@ -1,0 +1,5 @@
+Hello, please introduce yourself.
+What is the weather like today?
+Tell me a short story.
+How are you feeling now?
+Goodbye, see you next time.
